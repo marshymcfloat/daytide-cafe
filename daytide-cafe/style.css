@@ -1,0 +1,108 @@
+/*
+Theme Name: Daytide Cafe
+Author: marshylabs
+Description: A coastal café theme with an illustrated front page, a two-column menu, a journal, opening hours and optional WooCommerce support.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: daytide-cafe
+Tags: food-and-drink, e-commerce, blog, one-column, custom-logo, featured-images, custom-menu, translation-ready
+*/
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:900;src:url(assets/fonts/barlow-condensed-900.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Oleo Script";font-style:normal;font-weight:700;src:url(assets/fonts/oleo-script-700.woff2) format("woff2");font-display:swap}
+:root{--navy:#0c3046;--cream:#fff8e9;--gold:#ffc452;--red:#bb4229;--display:"Barlow Condensed",Impact,sans-serif;--script:"Oleo Script",Georgia,serif;scrollbar-color:var(--red) var(--cream)}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--navy);margin:0;font:1.0625rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:.16em}
+img,video{max-width:100%;height:auto}
+figure,iframe,embed{max-width:100%}
+button,input,textarea,select{font:inherit;max-width:100%}
+button,input[type=submit]{cursor:pointer}
+h1,h2,h3,h4{font:900 clamp(2rem,4vw,4rem)/1 var(--display);text-transform:uppercase;margin:0 0 .45em}
+h1{font-size:clamp(2.8rem,7vw,6rem)}
+h3{font-size:clamp(1.65rem,3vw,2.5rem)}
+h4{font-size:1.5rem}
+.wrap{width:min(88%,1260px);margin-inline:auto}
+.screen-reader-text{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.screen-reader-text:focus{clip-path:none;inset:10px auto auto 10px;z-index:100000;background:white;color:black;padding:14px;width:auto;height:auto}
+.mast-inner,.nav-links,#cafe-nav,.actions,.colophon{display:flex;align-items:center;gap:clamp(1.4rem,3vw,3.2rem);flex-wrap:wrap}
+.mast-inner{border-bottom:2px solid var(--navy);justify-content:space-between;padding-block:20px;gap:18px}
+.cafe-brand{font:700 clamp(2rem,3.6vw,3.5rem)/1.1 var(--script);letter-spacing:-.045em;text-decoration:none;max-width:55%}
+.custom-logo-link img{display:block;max-width:min(230px,50vw);max-height:70px;object-fit:contain}
+.nav-links{list-style:none;margin:0;padding:0}
+#cafe-nav a,.nav-toggle,.cafe-button,.actions>a{font:900 1.22rem/1.2 var(--display);letter-spacing:.025em;text-transform:uppercase}
+#cafe-nav a{text-decoration:none;display:inline-block;padding-block:10px}
+#cafe-nav a:hover{text-decoration:underline}
+.nav-toggle,.cafe-button,#cafe-nav .nav-cart{display:inline-flex;align-items:center;gap:1em;padding:14px 24px;color:var(--navy);background:var(--gold);border:2px solid var(--navy);border-radius:8px;box-shadow:3px 4px 0 var(--navy);text-decoration:none}
+#cafe-nav .nav-cart{padding:9px 21px}
+.nav-toggle[hidden],#cafe-nav[hidden]{display:none}
+.nav-toggle span::after{content:'+'}.nav-toggle[aria-expanded=true] span::after{content:'−'}
+.cafe-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:clamp(46px,5vw,82px)}
+.welcome,.cafe-print{min-width:0}
+.kicker{font:700 clamp(1.75rem,3.3vw,3.25rem)/1.1 var(--script);letter-spacing:-.025em;color:var(--red);margin:0 0 .42em}
+.cafe-hero h1{font:900 clamp(4rem,8.55vw,7.85rem)/.86 var(--display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.intro{font-size:clamp(1rem,1.45vw,1.35rem);line-height:1.5;max-width:38ch;margin:1.35em 0}
+.actions{gap:18px 30px}
+.cafe-print{border-radius:50% 50% 14px 14px;border:3px solid var(--navy);overflow:hidden;box-shadow:6px 7px 0 var(--navy);background:#ffe4b3}
+.cafe-print img{display:block;aspect-ratio:1/1;width:100%;object-fit:cover}
+.checks{border-block:2px solid var(--navy);height:44px;background:repeating-conic-gradient(var(--navy) 0 25%,var(--cream) 0 50%) center/40px 40px}
+.counter,.journal,.page-main,.shop-main{padding-block:clamp(58px,7vw,110px)}
+.counter h2,.journal h2{font:700 clamp(3rem,6vw,5.8rem)/1 var(--script);text-transform:none;letter-spacing:-.04em}
+.counter h2{text-align:center}
+.counter-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px min(7vw,110px);margin-top:48px}
+.counter h3{border-bottom:3px solid;padding-bottom:12px;color:var(--red)}
+.counter ul{list-style:none;margin:0;padding:0}
+.counter li{margin:22px 0}
+.counter li div{display:flex;align-items:baseline;font-size:1.2rem;gap:12px}
+.counter li span{flex:1 0 12px;border-bottom:2px dotted #7a817e}
+.counter li p{margin:.15rem 0;font-size:.98rem}
+.counter .cafe-button{display:flex;margin:35px auto 0;width:fit-content}
+.journal{border-top:2px solid}
+.cafe-story,.visit-inner,.colophon,.nav-links .nav-previous,.nav-links .nav-next{display:flex;gap:24px;align-items:center}
+.cafe-story{padding:28px 0;border-top:1px solid #0c304654}
+.cafe-story>img{width:27%;border-radius:8px}
+.cafe-story h3{margin:8px 0}.cafe-story p{margin:4px 0}
+.visit{background:var(--navy);color:var(--cream)}
+.visit-inner{justify-content:space-between;padding:clamp(40px,6vw,90px) 0}
+.visit h2{color:var(--gold)}.visit p{margin:0 0 10px}
+.colophon{padding:24px 0;justify-content:space-between;border-top:1px solid #ffffff59;font-size:.9rem}
+.page-main:not(.woocommerce-cart .page-main,.woocommerce-checkout .page-main,.woocommerce-account .page-main){max-width:860px}
+.page-main article,.entry-content,.comments-area{display:flow-root}
+.page-main h2,.page-main h3{margin-top:.85em}
+.entry-content{margin:20px 0}
+.entry-content a{text-decoration:underline}
+.entry-content pre{overflow:auto}
+.entry-content table{max-width:100%;border-collapse:collapse}
+.entry-content :where(td,th){padding:8px}
+.alignleft{float:left;margin:0 1.5rem 1rem 0}.alignright{float:right;margin:0 0 1rem 1.5rem}.aligncenter{display:block;margin-inline:auto}
+.wp-caption,.gallery-item{max-width:100%}.wp-caption-text,.gallery-caption,figcaption{font-size:.9rem}.sticky .cafe-story,.bypostauthor{border-inline-start:3px solid var(--gold)}
+.comments-area{margin-top:32px}
+.comment-reply-title{font-size:1.8em}
+.comment-form label{display:block}
+.comment-form textarea,.comment-form input:not([type=checkbox]),.search-form input{padding:.6em .9em;border:2px solid var(--navy);border-radius:6px;background:white;color:var(--navy)}
+.comment-form input[type=submit],.search-form input[type=submit]{font-weight:700;background:var(--gold)}
+.comment-list .children{padding-inline-start:1rem}
+@media(max-width:760px){
+.wrap{width:89%}.mast-inner{padding-block:15px;gap:12px}.nav-toggle{padding:9px 12px;gap:8px;font-size:1rem}
+#cafe-nav{flex-basis:100%;gap:15px 25px;padding:8px 0}.nav-links{gap:15px 25px}
+.cafe-hero{grid-template-columns:1fr;padding-block:40px 48px;gap:38px}
+.cafe-hero h1{font-size:clamp(3.25rem,17vw,6.25rem)}.kicker{font-size:2.05rem}
+.intro{margin:18px 0 23px}.actions{gap:18px}.actions>a{font-size:1.05rem}
+.cafe-button{padding:13px 15px;gap:8px}.cafe-print{margin-right:6px}
+.counter-cols{margin-top:35px;gap:22px}.counter h2{text-align:left}
+.checks{height:32px;background-size:28px 28px}
+.visit-inner,.cafe-story{align-items:flex-start;flex-direction:column}.cafe-story>img{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.cafe-button,.nav-toggle,#cafe-nav .nav-cart{transition:transform .2s,box-shadow .2s}
+.cafe-button:hover,.nav-toggle:hover,#cafe-nav .nav-cart:hover{transform:translate(3px,4px);box-shadow:none}
+.welcome,.cafe-print{animation:cafe-in .65s ease-out backwards}
+.cafe-print{animation-delay:.12s}
+@keyframes cafe-in{from{opacity:0;transform:translateY(16px)}}
+}
