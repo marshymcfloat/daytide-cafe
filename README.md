@@ -2,7 +2,7 @@
 
 A free WordPress theme for independent cafés. Keep the menu, opening hours and directions on one page, and add a WooCommerce shop when you need it.
 
-**[Try the café in WordPress Playground](https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/marshymcfloat/daytide-cafe/main/daytide-cafe-trial.zip)** · [Download the installable theme](https://raw.githubusercontent.com/marshymcfloat/daytide-cafe/main/daytide-cafe.zip) · [Get it on Gumroad](https://marshylabs.gumroad.com/l/daytide-cafe)
+**[Try the café in WordPress Playground](https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/marshymcfloat/daytide-cafe/7191055736fa326574ffca2235b7c82836c5d717/daytide-cafe-trial.zip)** · [Download the installable theme](https://raw.githubusercontent.com/marshymcfloat/daytide-cafe/main/daytide-cafe.zip) · [Get it on Gumroad](https://marshylabs.gumroad.com/l/daytide-cafe)
 
 ![Daytide Café homepage preview with a seaside breakfast illustration](preview.jpg)
 
